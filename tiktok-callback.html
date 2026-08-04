@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ippun_economy — TikTok authorization</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7fb; color: #172033; }
+      main { max-width: 640px; margin: 10vh auto; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 8px 32px #0d1b4020; }
+      code { display: block; overflow-wrap: anywhere; padding: 14px; background: #f2f5fb; border-radius: 8px; }
+      .error { color: #b42318; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TikTok authorization complete</h1>
+      <p id="message">You may return to ippun_economy Content Ops.</p>
+      <code id="result" hidden></code>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const error = params.get('error');
+      const message = document.getElementById('message');
+      const result = document.getElementById('result');
+      if (error) {
+        message.textContent = `Authorization was not completed: ${error}`;
+        message.className = 'error';
+      } else if (params.get('code')) {
+        message.textContent = 'Authorization code received. Return to the operator to complete the secure token exchange.';
+        result.textContent = 'Authorization received successfully.';
+        result.hidden = false;
+      }
+    </script>
+  </body>
+</html>
